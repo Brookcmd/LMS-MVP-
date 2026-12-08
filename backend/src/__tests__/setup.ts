@@ -1,21 +1,17 @@
 import dotenv from "dotenv";
 import path from "path";
 import { beforeAll, afterAll } from "vitest";
-import { PrismaPg } from "@prisma/adapter-pg";
-import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import { __setFirestoreForTesting } from "../lib/firebase";
+import { clearFirestoreCache } from "../lib/firestore-prisma";
+import { prisma } from "../lib/prisma";
+import { createInMemoryFirestore } from "./in-memory-firestore";
 
-// Use test database
+// Use test environment & in-memory Firestore emulator for deterministic test runs
 dotenv.config({ path: path.resolve(__dirname, "..", "..", ".env.test") });
-
-const connectionString = process.env.DATABASE_URL;
-if (!connectionString) {
-  throw new Error("DATABASE_URL is not set for tests. Create backend/.env.test");
-}
-
-const adapter = new PrismaPg({ connectionString });
-const prisma = new PrismaClient({ adapter });
+__setFirestoreForTesting(createInMemoryFirestore());
+clearFirestoreCache();
 
 const JWT_SECRET = process.env.JWT_SECRET || "dev-secret-key-change-in-production";
 

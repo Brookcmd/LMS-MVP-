@@ -1,6 +1,5 @@
-import { prisma } from "../lib/prisma";
+import { prisma, AssessmentType } from "../lib/prisma";
 import { appErrors } from "../lib/app-error";
-import { AssessmentType } from "@prisma/client";
 
 function id(value: unknown, name: string): number {
   const parsed = Number(value);

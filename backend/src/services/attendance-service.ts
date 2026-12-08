@@ -1,6 +1,5 @@
-import { prisma } from "../lib/prisma";
+import { prisma, AttendanceStatus, type Prisma } from "../lib/prisma";
 import { appErrors } from "../lib/app-error";
-import { AttendanceStatus, type Prisma } from "@prisma/client";
 
 interface MarkAttendanceRequest {
   studentId: number;

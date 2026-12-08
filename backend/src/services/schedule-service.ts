@@ -1,6 +1,5 @@
-import { prisma } from "../lib/prisma";
+import { prisma, DayOfWeek } from "../lib/prisma";
 import { appErrors } from "../lib/app-error";
-import { DayOfWeek } from "@prisma/client";
 
 const DAYS_ORDER: DayOfWeek[] = [
   "monday",

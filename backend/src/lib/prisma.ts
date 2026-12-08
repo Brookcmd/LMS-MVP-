@@ -1,26 +1,37 @@
-import dotenv from "dotenv";
-import path from "path";
-import { Pool } from "pg";
-import { PrismaPg } from "@prisma/adapter-pg";
-import { PrismaClient } from "@prisma/client";
+import { createFirestorePrismaClient } from "./firestore-prisma";
 
-dotenv.config({ path: path.resolve(__dirname, "..", "..", ".env") });
+export const AttendanceStatus = {
+  present: "present",
+  absent: "absent",
+  late: "late",
+} as const;
+export type AttendanceStatus = (typeof AttendanceStatus)[keyof typeof AttendanceStatus];
 
-const connectionString = process.env.DATABASE_URL;
+export const NotificationType = {
+  absence: "absence",
+  message: "message",
+} as const;
+export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType];
 
-if (!connectionString) {
-	throw new Error("DATABASE_URL is not set in backend/.env");
+export const AssessmentType = {
+  assignment: "assignment",
+  exam: "exam",
+  quiz: "quiz",
+  project: "project",
+} as const;
+export type AssessmentType = (typeof AssessmentType)[keyof typeof AssessmentType];
+
+export const DayOfWeek = {
+  monday: "monday",
+  tuesday: "tuesday",
+  wednesday: "wednesday",
+  thursday: "thursday",
+  friday: "friday",
+} as const;
+export type DayOfWeek = (typeof DayOfWeek)[keyof typeof DayOfWeek];
+
+export namespace Prisma {
+  export type TransactionClient = ReturnType<typeof createFirestorePrismaClient>;
 }
 
-const pool = new Pool({
-	connectionString,
-	ssl: {
-		rejectUnauthorized: false,
-	},
-});
-
-const adapter = new PrismaPg(pool);
-
-export const prisma = new PrismaClient({
-	adapter,
-});
+export const prisma = createFirestorePrismaClient();
